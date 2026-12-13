@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 생성·편집 평가 연구 동향 (2024~)</title>
+<style>
+:root{--bg:#faf7f9;--surface:#fff;--text:#2a2130;--muted:#6d6176;--accent:#a3325f;--line:#e4d9e1}
+@media (prefers-color-scheme:dark){:root{--bg:#171119;--surface:#211a24;--text:#efe6f1;--muted:#b3a5ba;--accent:#f08fb5;--line:#3a2e3f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.8}
+header,main,footer{max-width:760px;margin:auto;padding-left:20px;padding-right:20px}
+header{padding-top:56px;padding-bottom:28px}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.25;margin:0 0 12px}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav ul{display:flex;gap:6px;list-style:none;margin:0 auto;padding:10px 20px;max-width:760px;overflow-x:auto}
+nav a{display:block;padding:6px 14px;border-radius:999px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:.9rem}
+nav a:hover,nav a:focus-visible{background:var(--surface);color:var(--accent);outline:2px solid var(--accent)}
+section{padding-top:36px}
+h2{font-size:1.4rem;border-left:4px solid var(--accent);padding-left:12px;margin:0 0 16px}
+h3{font-size:1.05rem;margin:22px 0 6px;color:var(--accent)}
+p{margin:0 0 14px}
+cite{font-style:normal;color:var(--muted);font-size:.88em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.facts b{display:block;font-size:1.45rem;color:var(--accent)}
+.facts span{font-size:.85rem;color:var(--muted)}
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.axes div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.92rem}
+.axes b{display:block;margin-bottom:4px}
+@media (max-width:560px){.axes{grid-template-columns:1fr}}
+footer{padding-top:30px;padding-bottom:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>이미지 생성·편집 평가 연구 동향</h1>
+  <p>확산 모델 기반 평가·벤치마크 논문 17편 요약 (2024년 이후)</p>
+</header>
+<nav><ul>
+  <li><a href="#t2i">생성 평가 지표</a></li>
+  <li><a href="#edit">편집 평가</a></li>
+  <li><a href="#sum">요약</a></li>
+</ul></nav>
+<main>
+<section id="t2i">
+  <h2>생성(T2I) 평가: FID·CLIPScore에서 인간 선호 정렬로</h2>
+  <p>FID는 텍스트 조건을 무시하고 CLIPScore는 시각 품질에 둔감하다는 한계가 지적되어 왔습니다. 그래서 지표를 구성 품질과 일반 품질 두 축으로 분류한 서베이가 평가 설계의 출발점이 됩니다. <cite>(Hartwig et al., 2024; Koo et al., 2025)</cite> 텍스트-이미지 정렬, 지각 품질, 미학, 공정성, 유해성 같은 평가 차원별 연구와 데이터셋도 정리되어 있습니다. <cite>(Tian et al., 2025)</cite></p>
+  <h3>지표의 세 가지 진화 방향</h3>
+  <p><b>정렬 측정의 정밀화.</b> VQAScore는 VQA 모델의 '예' 답변 확률로 정렬 점수를 매겨 8개 정렬 벤치마크에서 최고 성능을 냈고, 복합 프롬프트 1,600개와 인간 평가 15,000건의 GenAI-Bench를 함께 제시했습니다. <cite>(Lin et al., 2024)</cite></p>
+  <p><b>다차원화.</b> MPS는 미학·의미 정렬·디테일 품질·종합 4개 차원으로 인간 선호를 학습했고, 918,315건의 선택 데이터로 기존 점수 방식을 능가했습니다. <cite>(Zhang et al., 2024)</cite></p>
+  <p><b>MLLM 활용.</b> EvalAlign은 24개 T2I 모델 검증에서 안정성과 인간 정합성이 모두 우수했고 <cite>(Tan et al., 2024)</cite>, EvalMi-50K는 24개 모델의 50,400장에 10만 건의 인간 평점을 구축했습니다. <cite>(Wang et al., 2025)</cite></p>
+  <h3>보상 모델과 지표의 한계</h3>
+  <p>ImageDoctor는 4차원 점수에 픽셀 단위 결함 히트맵을 더했고, 보상 모델로 쓰면 스칼라 기반보다 10% 향상되었습니다. <cite>(Guo et al., 2025)</cite> 반면 메타 평가에서는 모든 복합성 과제에서 일관되게 우수한 단일 지표가 없었고, VQA 기반 지표도 무조건 우월하지 않았습니다. <cite>(Kasaei et al., 2025)</cite> GenEval은 최신 모델에서 인간 판단과 최대 17.7%까지 어긋나는 드리프트가 확인되어 GenEval 2와 Soft-TIFA가 제안되었습니다. <cite>(Kamath et al., 2025)</cite></p>
+  <div class="facts">
+    <div><b>15,000건</b><span>GenAI-Bench 인간 평가</span></div>
+    <div><b>918,315건</b><span>MPS 학습 선택 데이터</span></div>
+    <div><b>50,400장</b><span>EvalMi-50K 이미지</span></div>
+    <div><b>17.7%</b><span>GenEval 최대 판단 불일치</span></div>
+  </div>
+</section>
+
+<section id="edit">
+  <h2>편집 평가: 무엇을 측정할 것인가의 표준화</h2>
+  <p>편집은 세 조건을 동시에 만족해야 합니다.</p>
+  <div class="axes">
+    <div><b>명령 준수</b>시킨 대로 바뀌었는가</div>
+    <div><b>비대상 영역 보존</b>건드리지 말아야 할 곳은 그대로인가</div>
+    <div><b>시각 품질</b>결과가 자연스러운가</div>
+  </div>
+  <p>I2EBench는 편집 이미지 2,000여 장과 명령 4,000여 개를 16개 차원으로 자동 평가합니다. <cite>(Ma et al., 2024)</cite> ImgEdit은 120만 편집쌍과 단일·다중 턴을 아우르는 벤치마크를 공개했습니다. <cite>(Yang et al., 2025)</cite></p>
+  <h3>정밀화</h3>
+  <p>GIE-Bench는 객관식 질문으로 변경의 기능적 정확성을, 객체 마스크로 비대상 영역 보존을 측정했습니다. GPT-Image-1은 명령 준수는 앞서지만 관련 없는 영역을 과잉 수정하는 트레이드오프가 드러났습니다. <cite>(Qian et al., 2025)</cite> I2I-Bench는 30개 세밀 차원과 도구+LMM 하이브리드 평가를 갖췄고 <cite>(Wang et al., 2025)</cite>, EdiVal은 객체 중심 지표로 다중 턴 편집까지 평가합니다. <cite>(Chen et al., 2025)</cite></p>
+  <h3>난이도 상향과 심판 자동화</h3>
+  <p>어려운 편집에 특화된 TECCI 벤치마크에서 최고 모델도 전체 성공률 22%를 넘지 못했습니다. <cite>(Agrawal et al., 2026)</cite> MLLM-as-a-Judge 연구는 평가를 12개 해석 가능 요인으로 분해했고, MLLM 심판이 인간 평가와 밀접하게 일치함을 보였습니다. <cite>(Liu et al., 2026)</cite></p>
+  <div class="facts">
+    <div><b>16개</b><span>I2EBench 평가 차원</span></div>
+    <div><b>120만</b><span>ImgEdit 편집쌍</span></div>
+    <div><b>22% 이하</b><span>TECCI 최고 모델 성공률</span></div>
+  </div>
+</section>
+
+<section id="sum">
+  <h2>요약</h2>
+  <p>2024년 이후 평가 연구는 네 방향으로 움직입니다.</p>
+  <p>첫째, FID·CLIPScore 중심에서 인간 선호에 맞춘 다차원·MLLM 기반 지표로 이동했습니다. 둘째, 편집 평가는 명령 준수·보존·품질의 3축으로 표준화되었습니다. 셋째, 벤치마크 포화와 드리프트를 스스로 점검합니다. 넷째, 평가 지표가 보상 모델로도 쓰입니다.</p>
+  <p>지표 선택이 곧 최적화 방향이 되므로, 자신의 기능 목표(생성 품질, 편집 충실도, 개인화 등)에 맞는 지표와 벤치마크를 먼저 정하는 것이 첫 단계입니다.</p>
+</section>
+</main>
+<footer>출처: 위 인용 논문 17편 요약 문서</footer>
+</body>
+</html>
